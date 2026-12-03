@@ -21,16 +21,16 @@ export const writeJson = (filename: string, value: unknown): void => {
   );
 };
 
-// The one agent every factory workflow runs. It authenticates with a Claude
-// subscription. To bill the API instead, pass ANTHROPIC_API_KEY here and in
-// the workflow's env in place of CLAUDE_CODE_OAUTH_TOKEN.
+// The one agent every factory workflow runs: OpenCode, on the opencode-go
+// provider, glm-5.3. It authenticates with an API key. To point the factory
+// at another model or provider, change the model id here and the matching
+// secret in the workflow's env.
 //
 // Sandcastle runs every agent with its permission checks skipped, so it can
-// use any tool. Claude Code also accepts `permissionMode: "auto"` here for
-// AI-mediated approvals instead (Claude only; other agents don't offer it).
-export const claudeAgent = () =>
-  sandcastle.claudeCode("claude-opus-5-5", {
+// use any tool.
+export const agent = () =>
+  sandcastle.opencode("opencode-go/glm-5.3", {
     env: {
-      CLAUDE_CODE_OAUTH_TOKEN: required("CLAUDE_CODE_OAUTH_TOKEN"),
+      OPENCODE_GO_API_KEY: required("OPENCODE_GO_API_KEY"),
     },
   });
