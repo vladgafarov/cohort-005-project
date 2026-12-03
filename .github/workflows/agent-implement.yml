@@ -22,7 +22,7 @@ name: Agent — Implement A Ticket
 #   to it in prompt.md.
 #
 # WHAT IT NEEDS
-#   secrets.OPENCODE_GO_API_KEY — the agent's API key for the opencode-go
+#   secrets.OPENCODE_API_KEY — the agent's API key for the opencode-go
 #     provider. To change the model or provider, see
 #     .sandcastle/agent-workflows/shared/common.ts.
 #   secrets.FACTORY_PAT — a fine-grained PAT on this repository with Issues,
@@ -184,7 +184,7 @@ jobs:
 
       - name: Build the ticket
         env:
-          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         run: npx tsx .sandcastle/agent-workflows/implement/implement.ts
 
       - name: Check the agent committed

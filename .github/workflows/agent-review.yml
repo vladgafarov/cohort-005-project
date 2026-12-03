@@ -44,7 +44,7 @@ name: Agent — Review A Pull Request
 #   still a human's.
 #
 # WHAT IT NEEDS
-#   secrets.OPENCODE_GO_API_KEY — the agent's API key for the opencode-go
+#   secrets.OPENCODE_API_KEY — the agent's API key for the opencode-go
 #     provider.
 #   secrets.FACTORY_PAT — the factory's one token. Only the steps that call
 #     GitHub get it; the agent's step does not. It pushes the review's
@@ -186,7 +186,7 @@ jobs:
 
       - name: Review the pull request
         env:
-          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           OUTPUT_DIR: ${{ runner.temp }}
         run: npx tsx .sandcastle/agent-workflows/review/review.ts
 

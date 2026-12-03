@@ -1,6 +1,6 @@
+import * as sandcastle from "@ai-hero/sandcastle";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import * as sandcastle from "@ai-hero/sandcastle";
 
 export const outputDir = (): string => process.env.OUTPUT_DIR ?? "/tmp";
 
@@ -31,6 +31,6 @@ export const writeJson = (filename: string, value: unknown): void => {
 export const agent = () =>
   sandcastle.opencode("opencode-go/glm-5.3", {
     env: {
-      OPENCODE_GO_API_KEY: required("OPENCODE_GO_API_KEY"),
+      OPENCODE_API_KEY: required("OPENCODE_API_KEY"),
     },
   });
